@@ -266,13 +266,13 @@ bool TWSLayer::init() {
     inp->setPosition(ccp(18, 208));
     inp->hideBG();
     inp->setScale(0.7); // this is so fucking scuffed dude but i guess it works
-    auto inputNode = inp->getInputNode();
+    auto inputNode = inp->getInput();
     inputNode->setTag(12);
     inputNode->setPositionY(inputNode->getPositionY() - 5);
     inputNode->setPositionX(5);
     inputNode->m_textLabel->setAnchorPoint(ccp(0, 0.5));
     inputNode->m_textLabel->setScale(0.6);
-    inp->setDelegate(this);
+    inp->getInput()->setDelegate(this);
     inp->setCommonFilter(CommonFilter::Any);
 
     filterPopdown = CCSprite::createWithSpriteFrameName("TWS_FiltersPopdown.png"_spr);
@@ -289,11 +289,11 @@ bool TWSLayer::init() {
 
     creatorInp = TextInput::create(85, "Creator", "bigFont.fnt");
     creatorInp->setTag(13);
-    creatorInp->setDelegate(this);
+    creatorInp->getInput()->setDelegate(this);
     creatorInp->setCommonFilter(CommonFilter::Any);
     creatorInp->setScale(0.675);
     filterMenu->addChild(creatorInp);
-    creatorInp->getInputNode()->setTag(13);
+    creatorInp->getInput()->setTag(13);
     creatorInp->setPositionX(113);
     creatorInp->setZOrder(1);
 
